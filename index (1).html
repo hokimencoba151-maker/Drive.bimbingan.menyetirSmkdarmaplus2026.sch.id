@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Update</title>
+    <style>
+        body { background-color: black; color: red; font-family: 'Courier New', Courier, monospace; text-align: center; padding-top: 50px; }
+        .warning { font-size: 2em; font-weight: bold; animation: blink 0.5s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+        .progress-bar { width: 80%; background: #333; margin: 20px auto; border-radius: 10px; }
+        .progress { width: 1%; height: 30px; background: red; border-radius: 10px; transition: width 0.1s; }
+    </style>
+</head>
+<body>
+
+    <div class="warning">⚠️ WARNING: SYSTEM COMPROMISED ⚠️</div>
+    <p>Deleting System Files (System32/Android_Root)...</p>
+    
+    <div class="progress-bar">
+        <div id="bar" class="progress"></div>
+    </div>
+
+    <p id="status">Scanning your photos and messages...</p>
+
+    <script>
+        let i = 0;
+        function move() {
+            if (i < 100) {
+                i++;
+                document.getElementById("bar").style.width = i + "%";
+                if(i == 30) document.getElementById("status").innerText = "Uploading data to server [RU_SERVER_01]...";
+                if(i == 60) document.getElementById("status").innerText = "Formatting Internal Storage...";
+                if(i == 90) document.getElementById("status").innerText = "Finalizing exploit...";
+                setTimeout(move, 100);
+            } else {
+                alert("SYSTEM ERROR: Device overheating. Restarting...");
+                location.reload(); // Bikin loop biar dia panik
+            }
+        }
+        window.onload = move;
+    </script>
+</body>
+</html>
